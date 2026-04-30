@@ -1,0 +1,54 @@
+# Core ML Framework
+torch>=2.0.0
+torchvision>=0.15.0
+torchaudio>=2.0.0
+numpy>=1.24.0
+pandas>=2.0.0
+tqdm>=4.65.0
+
+# Configuration
+omegaconf>=2.3.0
+pyyaml>=6.0
+
+# Visualization
+matplotlib>=3.7.0
+plotly>=5.15.0
+opencv-python>=4.8.0
+Pillow>=10.0.0
+
+# Transformers & NLP
+transformers>=4.30.0
+sentencepiece>=0.1.99
+accelerate>=0.20.0
+datasets>=2.14.0
+
+# Audio Processing
+librosa>=0.10.0
+soundfile>=0.12.0
+speechrecognition>=3.10.0
+
+# Multi-modal & Vision
+open_clip_torch>=2.20.0
+scikit-image>=0.21.0
+
+# Evaluation
+sacrebleu>=2.3.0
+rouge-score>=0.1.2
+bert-score>=0.3.13
+nltk>=3.8.0
+
+# Development & Testing
+pytest>=7.4.0
+black>=23.0.0
+ruff>=0.0.280
+mypy>=1.5.0
+
+# Demo & Serving
+streamlit>=1.25.0
+gradio>=3.40.0
+fastapi>=0.100.0
+uvicorn>=0.23.0
+
+# Optional: Tracking
+wandb>=0.15.0
+tensorboard>=2.13.0

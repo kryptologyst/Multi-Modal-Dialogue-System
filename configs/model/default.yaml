@@ -1,0 +1,94 @@
+# Model Configuration
+model:
+  # Speech processing
+  speech_model_name: "facebook/wav2vec2-base-960h"
+  speech_sample_rate: 16000
+  
+  # Vision processing
+  vision_model_name: "openai/clip-vit-base-patch32"
+  image_size: 224
+  
+  # Text processing
+  text_model_name: "facebook/blenderbot-400M-distill"
+  max_length: 512
+  
+  # Fusion
+  fusion_type: "late"  # early, late, cross_attention
+  hidden_size: 768
+  num_attention_heads: 12
+  num_layers: 6
+  
+  # Training
+  learning_rate: 1e-4
+  batch_size: 16
+  num_epochs: 10
+  warmup_steps: 1000
+  
+  # Device
+  device: "auto"  # auto, cuda, mps, cpu
+
+# Data Configuration
+data:
+  # Paths
+  data_dir: "data"
+  audio_dir: "data/audio"
+  image_dir: "data/images"
+  text_dir: "data/text"
+  annotations_file: "data/annotations.json"
+  
+  # Processing
+  audio_max_duration: 10.0  # seconds
+  image_resize_size: 224
+  text_max_tokens: 512
+  
+  # Augmentation
+  audio_augment: true
+  image_augment: true
+  text_augment: false
+  
+  # Splits
+  train_split: 0.8
+  val_split: 0.1
+  test_split: 0.1
+
+# Evaluation Configuration
+eval:
+  # Metrics
+  metrics:
+    - "bleu"
+    - "rouge"
+    - "bert_score"
+    - "perplexity"
+    - "accuracy"
+  
+  # Generation
+  max_new_tokens: 100
+  temperature: 0.7
+  top_p: 0.9
+  do_sample: true
+  
+  # Evaluation
+  eval_batch_size: 8
+  num_beams: 4
+
+# Demo Configuration
+demo:
+  # Interface
+  interface_type: "streamlit"  # streamlit, gradio
+  port: 8501
+  host: "localhost"
+  
+  # Safety
+  enable_safety_filters: true
+  max_input_length: 1000
+  
+  # Features
+  enable_audio_upload: true
+  enable_image_upload: true
+  enable_text_input: true
+  show_attention_maps: true
+
+# General Configuration
+seed: 42
+debug: false
+log_level: "INFO"
